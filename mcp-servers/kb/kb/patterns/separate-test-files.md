@@ -22,7 +22,7 @@ module system {
 module systemTest {
   import system.* from "./system"
   
-  run testScenario = {
+  run scenarioTest = {
     init
       .then(operation("alice", 100))
       .expect(balances.get("alice") == 100)
@@ -39,10 +39,10 @@ module systemTest {
 
 ## Anti-patterns
 
-### ❌ DON'T: module system { ... run testScenario = {...} }...
+### ❌ DON'T: module system { ... run scenarioTest = {...} }...
 
 ```quint
-module system { ... run testScenario = {...} }
+module system { ... run scenarioTest = {...} }
 ```
 
 **Why?** Tests clutter the main specification
